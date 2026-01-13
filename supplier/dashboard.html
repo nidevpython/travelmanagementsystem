@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Supplier Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/supplier-style.css">
+</head>
+<body>
+
+<div class="d-flex">
+  <!-- SIDEBAR -->
+  <aside class="sidebar bg-dark text-white p-3">
+    <h5 class="text-center mb-4">Supplier Panel</h5>
+    <ul class="nav nav-pills flex-column gap-2">
+      <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+      <li><a href="add-package.html" class="nav-link">Add Package</a></li>
+      <li><a href="#" class="nav-link text-danger">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="flex-grow-1 bg-light">
+    <nav class="navbar bg-white shadow-sm px-4">
+      <span class="navbar-brand">Dashboard</span>
+    </nav>
+
+    <div class="container-fluid p-4">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6>Total Packages</h6>
+              <h3>10</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6>Approved</h6>
+              <h3 class="text-success">6</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6>Pending</h6>
+              <h3 class="text-warning">3</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6>Rejected</h6>
+              <h3 class="text-danger">1</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mt-4">
+        <div class="card-header bg-white">
+          Recent Submissions
+        </div>
+        <div class="card-body table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Package</th>
+                <th>Destination</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kerala Tour</td>
+                <td>Munnar</td>
+                <td><span class="badge bg-success">Approved</span></td>
+              </tr>
+              <tr>
+                <td>Dubai Special</td>
+                <td>Dubai</td>
+                <td><span class="badge bg-warning">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Invoice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="d-flex">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar text-white p-3">
+    <div class="text-center mb-4">
+      <img src="images/skybook-global-logo-Picsart-BackgroundRemover.jpg" style="max-height:150px;">
+      <h6 class="mt-2">Travel Admin</h6>
+    </div>
+
+    <ul class="nav nav-pills flex-column gap-2">
+      <li><a href="index.html" class="nav-link">Dashboard</a></li>
+      <li><a href="bookings.html" class="nav-link">Bookings</a></li>
+      <li><a href="invoices.html" class="nav-link active">Invoices</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-grow-1 bg-light">
+
+    <!-- TOP BAR -->
+    <nav class="navbar bg-white shadow-sm px-4">
+      <a href="index.html" class="btn btn-outline-secondary btn-sm me-3">← Back</a>
+      <span class="navbar-brand">Create Invoice</span>
+    </nav>
+
+    <div class="container-fluid p-4">
+
+      <form id="invoiceForm">
+
+        <!-- BOOKING -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white"><strong>Booking Details</strong></div>
+          <div class="card-body row g-3">
+
+            <div class="col-md-6">
+              <label>Booking</label>
+              <select class="form-select" id="bookingSelect">
+                <option value="">Select Booking</option>
+                <option data-total="24000">#BK101 – Rahul – Kerala Delight</option>
+                <option data-total="18000">#BK102 – Anjali – Goa Holiday</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label>Invoice Date</label>
+              <input type="date" class="form-control">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- AMOUNTS -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-header bg-white"><strong>Amount Details</strong></div>
+          <div class="card-body row g-3">
+
+            <div class="col-md-4">
+              <label>Package Amount (₹)</label>
+              <input type="number" id="packageAmount" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label>GST (%)</label>
+              <input type="number" id="gstPercent" class="form-control" value="0">
+            </div>
+
+            <div class="col-md-4">
+              <label>GST Amount (₹)</label>
+              <input type="number" id="gstAmount" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label>Total Amount (₹)</label>
+              <input type="number" id="totalAmount" class="form-control" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label>Advance Paid (₹)</label>
+              <input type="number" id="advancePaid" class="form-control" value="0">
+            </div>
+
+            <div class="col-md-4">
+              <label>Balance Amount (₹)</label>
+              <input type="number" id="balanceAmount" class="form-control" readonly>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ACTION -->
+        <div class="text-end">
+          <button type="button" class="btn btn-outline-primary me-2" onclick="previewInvoice()">
+            Preview Invoice
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Generate Invoice
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+</div>
+
+<!-- JS -->
+<script>
+  const bookingSelect = document.getElementById("bookingSelect");
+  const packageAmount = document.getElementById("packageAmount");
+  const gstPercent = document.getElementById("gstPercent");
+  const gstAmount = document.getElementById("gstAmount");
+  const totalAmount = document.getElementById("totalAmount");
+  const advancePaid = document.getElementById("advancePaid");
+  const balanceAmount = document.getElementById("balanceAmount");
+
+  function calculateInvoice() {
+    const base = Number(packageAmount.value) || 0;
+    const gst = Number(gstPercent.value) || 0;
+    const gstVal = (base * gst) / 100;
+
+    gstAmount.value = gstVal.toFixed(2);
+    totalAmount.value = (base + gstVal).toFixed(2);
+    balanceAmount.value = (totalAmount.value - advancePaid.value).toFixed(2);
+  }
+
+  bookingSelect.addEventListener("change", function () {
+    const total = this.selectedOptions[0]?.dataset.total || 0;
+    packageAmount.value = total;
+    calculateInvoice();
+  });
+
+  gstPercent.addEventListener("input", calculateInvoice);
+  advancePaid.addEventListener("input", calculateInvoice);
+
+  document.getElementById("invoiceForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Invoice generated (frontend only)");
+  });
+
+  function previewInvoice() {
+    window.location.href = "invoice-print.html";
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
