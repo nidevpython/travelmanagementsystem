@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel Invoice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: #f5f5f5;
+  }
+
+  .invoice-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: auto;
+    background: #fff;
+    padding: 25mm;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .invoice-header img {
+    max-height: 70px;
+  }
+
+  .table th, .table td {
+    padding: 8px;
+  }
+
+  @media print {
+    body {
+      background: none;
+    }
+    .no-print {
+      display: none;
+    }
+    .invoice-page {
+      box-shadow: none;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="text-center my-3 no-print">
+  <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="invoice-page">
+
+  <!-- HEADER -->
+  <div class="row invoice-header align-items-center mb-4">
+    <div class="col-6">
+      <img src="https://via.placeholder.com/200x70?text=Your+Logo">
+    </div>
+    <div class="col-6 text-end">
+        <h4 class="mb-1" id="invoiceTitle">INVOICE</h4>
+        <p class="mb-0"><strong>Invoice No:</strong> <span id="invoiceNo"></span></p>
+        <p class="mb-0"><strong>Date:</strong> <span id="invoiceDate"></span></p>
+
+    </div>
+  </div>
+
+  <!-- COMPANY + CUSTOMER -->
+  <div class="row mb-4">
+    <div class="col-6">
+      <h6>From</h6>
+        <p class="mb-1"><strong id="companyName"></strong></p>
+        <p class="mb-1" id="companyAddress"></p>
+        <p class="mb-1">Phone: <span id="companyPhone"></span></p>
+        <p>Email: <span id="companyEmail"></span></p>
+
+    </div>
+    <div class="col-6">
+      <h6>Bill To</h6>
+        <p class="mb-1"><strong id="customerName"></strong></p>
+        <p class="mb-1">Phone: <span id="customerPhone"></span></p>
+        <p>Email: <span id="customerEmail"></span></p>
+
+    </div>
+  </div>
+
+  <!-- PACKAGE DETAILS -->
+  <table class="table table-bordered mb-4">
+    <thead class="table-light">
+      <tr>
+        <th>Description</th>
+        <th width="120">Details</th>
+      </tr>
+    </thead>
+    <tbody>
+        <td id="packageName"></td>
+        <td id="destination"></td>
+        <td id="travelDates"></td>
+        <td id="travellers"></td>
+
+    </tbody>
+  </table>
+
+  <!-- AMOUNT TABLE -->
+  <table class="table table-bordered mb-4">
+    <thead class="table-light">
+      <tr>
+        <th>Description</th>
+        <th width="120" class="text-end">Amount (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+        <td class="text-end" id="packageCost"></td>
+        <td class="text-end" id="gstAmount"></td>
+        <th class="text-end" id="totalAmount"></th>
+        <td class="text-end" id="advancePaid"></td>
+        <th class="text-end" id="balanceAmount"></th>
+
+    </tbody>
+  </table>
+
+  <!-- TERMS -->
+  <div class="mb-4">
+    <h6>Terms & Conditions</h6>
+    <ul>
+      <li>Advance once paid is non-refundable.</li>
+      <li>Package rates are subject to availability.</li>
+      <li>ID proof required during travel.</li>
+    </ul>
+  </div>
+
+  <!-- SIGNATURE -->
+  <div class="row mt-5">
+    <div class="col-6">
+      <p><strong>Customer Signature</strong></p>
+    </div>
+    <div class="col-6 text-end">
+      <p><strong>Authorized Signatory</strong></p>
+      <p>Your Travel Company</p>
+    </div>
+  </div>
+
+</div>
+<script>
+/* MOCK BACKEND RESPONSE */
+const invoiceData = {
+  invoice_no: "INV-1023",
+  date: "15 Mar 2026",
+
+  company: {
+    name: "Your Travel Company",
+    address: "Kasaragod, Kerala",
+    phone: "9876543210",
+    email: "info@yourcompany.com"
+  },
+
+  customer: {
+    name: "Rahul Kumar",
+    phone: "9998887776",
+    email: "rahul@mail.com"
+  },
+
+  package: {
+    name: "Kerala Delight",
+    destination: "Munnar / Alleppey",
+    travel_dates: "20 Mar – 25 Mar",
+    travellers: "2 Adults"
+  },
+
+  payment: {
+    package_cost: 24000,
+    gst: 0,
+    advance: 10000
+  }
+};
+
+/* AUTO FILL FUNCTION */
+function loadInvoice(data) {
+
+  document.getElementById("invoiceNo").innerText = data.invoice_no;
+  document.getElementById("invoiceDate").innerText = data.date;
+
+  document.getElementById("companyName").innerText = data.company.name;
+  document.getElementById("companyAddress").innerText = data.company.address;
+  document.getElementById("companyPhone").innerText = data.company.phone;
+  document.getElementById("companyEmail").innerText = data.company.email;
+
+  document.getElementById("customerName").innerText = data.customer.name;
+  document.getElementById("customerPhone").innerText = data.customer.phone;
+  document.getElementById("customerEmail").innerText = data.customer.email;
+
+  document.getElementById("packageName").innerText = data.package.name;
+  document.getElementById("destination").innerText = data.package.destination;
+  document.getElementById("travelDates").innerText = data.package.travel_dates;
+  document.getElementById("travellers").innerText = data.package.travellers;
+
+  const total = data.payment.package_cost + data.payment.gst;
+  const balance = total - data.payment.advance;
+
+  document.getElementById("packageCost").innerText = data.payment.package_cost;
+  document.getElementById("gstAmount").innerText = data.payment.gst;
+  document.getElementById("totalAmount").innerText = total;
+  document.getElementById("advancePaid").innerText = data.payment.advance;
+  document.getElementById("balanceAmount").innerText = balance;
+}
+
+/* LOAD ON PAGE */
+loadInvoice(invoiceData);
+
+
+</script>
+  
+
+</body>
+</html>
+ 
